@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Parts & Services</title>
+
+    <!-- Django static CSS -->
+    <link rel="stylesheet" href="/static/blog/css/style.css">
+</head>
+
+<body>
+
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">⚙️</span>
+        <span class="brand-name">MyAutoShop</span>
+      </div>
+
+<nav class="menu">
+  <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+
+  <a href="/about/" class="{% if request.path == '/about/' %}active{% endif %}">About</a>
+
+  <a href="/services/" class="{% if request.path == '/services/' %}active{% endif %}">Services</a>
+   <a href="/products/" class="{% if request.path == '/products/' %}active{% endif %}">Products</a>
+ <a href="/contact/" class="{% if request.path == '/contact/' %}active{% endif %}">Contact</a>
+  <a class="cart-btn" href="{% url 'cart' %}" aria-label="Cart">
+    🛒 <span class="cart-badge">0</span></a>
+</nav>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+<main id="home">
+  <section class="hero hero-centered">
+    <div class="container hero-center-wrap">
+      <p class="tag">Professional Auto & Truck</p>
+
+      <h1 class="hero-title">
+        Professional Auto & Truck<br />
+        <span class="hero-accent">Parts Supply &amp; Services</span>
+      </h1>
+
+      <p class="subtitle">
+        Expert diagnostics, reliable parts, honest pricing
+      </p>
+
+      <div class="cta cta-centered">
+        <a class="btn"
+        href="https://www.facebook.com/profile.php?id=61586104528683"
+         target="_blank">
+       Message Us
+      </a>
+        <a class="btn-outline" href="#products">View Products</a>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section alt">
+      <div class="container">
+        <h2>Featured <span>Products</span></h2>
+        <p class="section-sub">Quality auto parts at competitive prices</p>
+
+        <div class="grid-3">
+  {% for p in featured_products %}
+  <div class="product">
+
+    <div class="product-img">
+      {% if p.image %}
+        <img src="{{ p.image.url }}" alt="{{ p.name }}">
+      {% else %}
+        <img src="{% static 'blog/img/placeholder.png' %}" alt="{{ p.name }}">
+      {% endif %}
+    </div>
+
+    <div class="product-body">
+      <small>{{ p.category|default:"Other" }}</small>
+      <h4>{{ p.name }}</h4>
+      <div class="price">₱{{ p.price }}</div>
+
+      <a class="btn-mini" href="{% url 'cart_add' p.id %}">
+        Add
+      </a>
+    </div>
+
+  </div>
+  {% endfor %}
+</div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact <span>Us</span></h2>
+        <p class="section-sub">Send us a message for inquiries & booking.</p>
+
+        <div class="contact-box">
+          <div>
+            <h4>Quick Links</h4>
+            <p><a href="#about">About</a></p>
+            <p><a href="#services">Services</a></p>
+            <p><a href="#products">Products</a></p>
+          </div>
+
+          <div>
+            <h4>Details</h4>
+            <p>📞 +63 970 110 2359</p>
+            <p>✉️ michaelmanuel17@gmail.com</p>
+            <p>📍 Philippines</p>
+          </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        © 2026 MyAutoShop. All rights reserved.
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
